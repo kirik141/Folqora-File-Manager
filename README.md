@@ -114,7 +114,7 @@ Check the file with the SHA-256 sum listed in the release notes and in `SHA256SU
 Requirements: Node.js 20 or newer and npm.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/kirik141/Folqora-File-Manager.git
 cd Folqora-File-Manager
 npm install
 npm run electron:dev

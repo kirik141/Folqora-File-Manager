@@ -114,7 +114,7 @@ AI-помощник работает офлайн во встроенном ре
 Требуется Node.js 20 или новее и npm.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/kirik141/Folqora-File-Manager.git
 cd Folqora-File-Manager
 npm install
 npm run electron:dev

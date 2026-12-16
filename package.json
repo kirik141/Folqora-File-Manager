@@ -4,6 +4,14 @@
   "description": "Folqora File Manager is a desktop file manager for Windows built with Electron, React and TypeScript. It offers semantic search, OCR, an AI assistant via Ollama or LM Studio, smart renaming, archive support, duplicate detection and undo history. MIT license.",
   "author": "Folqora-File-Manager Team",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kirik141/Folqora-File-Manager.git"
+  },
+  "homepage": "https://github.com/kirik141/Folqora-File-Manager#readme",
+  "bugs": {
+    "url": "https://github.com/kirik141/Folqora-File-Manager/issues"
+  },
   "keywords": [
     "file-manager",
     "electron",

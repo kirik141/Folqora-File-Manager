@@ -22,7 +22,7 @@ Send a short description to [kir10qq@gmail.com](mailto:kir10qq@gmail.com). Expla
 Requirements: Node.js 20 or newer, npm.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/kirik141/Folqora-File-Manager.git
 cd Folqora-File-Manager
 npm install
 npm run electron:dev
