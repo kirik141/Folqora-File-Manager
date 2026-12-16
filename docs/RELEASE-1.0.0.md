@@ -27,7 +27,7 @@
 ## Проверка файла
 
 ```
-SHA256  a1fd9be0c66ed2b6786644231bec09ce6d24b7c3fad959469dcdce840230ae88
+SHA256  FF3BBD06EAE3D6F9CA1676F10A637AA6C1F739375515AEB89FF5E3105B2C46A7
 ```
 
 Точную сумму смотрите в файле `SHA256SUMS.txt` рядом с архивом.
