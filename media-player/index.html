@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Media Player</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <header id="header">
+    <h1>🎵 Media Player</h1>
+    <button class="btn btn-primary" id="openFiles">Открыть файлы</button>
+    <button class="btn" id="openFolder">Открыть папку</button>
+    <button class="btn" id="savePlaylist">Сохранить плейлист</button>
+    <button class="btn" id="loadPlaylist">Загрузить плейлист</button>
+    <div class="search">
+      <input id="q" placeholder="Поиск по названию, исполнителю, альбому..." />
+    </div>
+    <button class="btn" id="themeBtn" title="Тема">🌙</button>
+    <button class="btn" id="miniBtn" title="Мини-плеер">⬜</button>
+    <button class="btn" id="fsBtn" title="Полный экран">⛶</button>
+    <button class="btn" id="aotBtn" title="Поверх всех">📌</button>
+    <button class="btn" id="settingsBtn" title="Настройки">⚙</button>
+  </header>
+
+  <main>
+    <aside id="left">
+      <div class="tabs">
+        <button class="tab active" data-tab="playlist">Плейлист</button>
+        <button class="tab" data-tab="library">Библиотека</button>
+        <button class="tab" data-tab="queue">Очередь</button>
+        <button class="tab" data-tab="favorites">Избранное</button>
+      </div>
+      <div id="panel-playlist" class="panel">
+        <div class="row-actions">
+          <button class="btn small" id="newPlaylist">Новый</button>
+          <button class="btn small" id="shuffleBtn">🔀</button>
+          <button class="btn small" id="repeatBtn">🔁</button>
+          <select id="repeatMode" class="small">
+            <option value="none">Без повтора</option>
+            <option value="one">Один</option>
+            <option value="all">Все</option>
+          </select>
+        </div>
+        <div id="trackList" class="tracklist"></div>
+      </div>
+      <div id="panel-library" class="panel hidden">
+        <div class="row-actions">
+          <button class="btn small" id="scanFolder">Сканировать папку</button>
+          <button class="btn small" id="smartPl">Умный плейлист</button>
+        </div>
+        <div id="libraryList" class="tracklist"></div>
+      </div>
+      <div id="panel-queue" class="panel hidden">
+        <div id="queueList" class="tracklist"></div>
+      </div>
+      <div id="panel-favorites" class="panel hidden">
+        <div id="favList" class="tracklist"></div>
+      </div>
+      <div id="dropHint" class="drop-hint">Перетащите файлы сюда</div>
+    </aside>
+
+    <section id="center">
+      <div id="mediaWrap">
+        <video id="video" playsinline></video>
+        <audio id="audio"></audio>
+        <canvas id="visualizer"></canvas>
+        <div id="subtitleOverlay" class="subs"></div>
+        <div id="pipOverlay" class="pip" hidden>Картинка в картинке</div>
+      </div>
+      <div id="vizControls">
+        <select id="vizMode">
+          <option value="spectrum">Спектр</option>
+          <option value="waveform">Волна</option>
+          <option value="circular">Круг</option>
+          <option value="off">Выкл</option>
+        </select>
+        <select id="vizColor">
+          <option value="accent">Акцент</option>
+          <option value="rainbow">Радуга</option>
+        </select>
+      </div>
+      <div id="controls">
+        <div class="btn-row">
+          <button class="btn" id="prev">⏮</button>
+          <button class="btn btn-primary" id="play">▶</button>
+          <button class="btn" id="next">⏭</button>
+          <button class="btn" id="stop">⏹</button>
+          <button class="btn" id="pipBtn" title="PiP">🪟</button>
+          <button class="btn" id="screenshotBtn" title="Скриншот">📸</button>
+          <button class="btn" id="recordBtn" title="Запись">⏺</button>
+          <button class="btn" id="abBtn" title="A-B повтор">A-B</button>
+        </div>
+        <div class="seek-row">
+          <span id="time">0:00</span>
+          <input id="seek" type="range" min="0" max="1000" value="0" />
+          <span id="dur">0:00</span>
+        </div>
+        <div class="extra-row">
+          <label>Громкость <input id="vol" type="range" min="0" max="1" step="0.01" value="1" /></label>
+          <label>Скорость
+            <select id="speed">
+              <option value="0.5">0.5x</option>
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+            </select>
+          </label>
+          <label>Тон (семитоны) <input id="pitch" type="range" min="-12" max="12" value="0" /></label>
+          <label><input type="checkbox" id="crossfade" /> Кроссфейд</label>
+          <label><input type="checkbox" id="gapless" /> Gapless</label>
+          <label><input type="checkbox" id="replayGain" /> ReplayGain</label>
+        </div>
+        <div id="now" class="now"></div>
+        <div id="abInfo" class="status"></div>
+      </div>
+    </section>
+
+    <aside id="right">
+      <div class="tabs">
+        <button class="tab active" data-rtab="meta">Метаданные</button>
+        <button class="tab" data-rtab="eq">Эквалайзер</button>
+        <button class="tab" data-rtab="fx">Эффекты</button>
+        <button class="tab" data-rtab="subs">Субтитры</button>
+        <button class="tab" data-rtab="video">Видео</button>
+        <button class="tab" data-rtab="settings">Настройки</button>
+      </div>
+
+      <div id="rpanel-meta" class="rpanel">
+        <img id="cover" class="cover" src="" alt="" />
+        <div class="meta-row"><span class="lbl">Название</span><span id="mTitle">—</span></div>
+        <div class="meta-row"><span class="lbl">Исполнитель</span><span id="mArtist">—</span></div>
+        <div class="meta-row"><span class="lbl">Альбом</span><span id="mAlbum">—</span></div>
+        <div class="meta-row"><span class="lbl">Жанр</span><span id="mGenre">—</span></div>
+        <div class="meta-row"><span class="lbl">Год</span><span id="mYear">—</span></div>
+        <div class="meta-row"><span class="lbl">Длительность</span><span id="mDur">—</span></div>
+        <div class="meta-row"><span class="lbl">Битрейт</span><span id="mBitrate">—</span></div>
+        <div class="meta-row"><span class="lbl">Частота</span><span id="mSample">—</span></div>
+        <div class="meta-row"><span class="lbl">Рейтинг</span>
+          <span id="mRating">
+            <button class="star" data-r="1">★</button><button class="star" data-r="2">★</button><button class="star" data-r="3">★</button><button class="star" data-r="4">★</button><button class="star" data-r="5">★</button>
+          </span>
+        </div>
+        <div class="meta-row"><span class="lbl">Теги</span><input id="mTags" placeholder="через запятую" /></div>
+        <button class="btn small" id="saveMeta">Сохранить теги/рейтинг</button>
+        <hr/>
+        <div class="status" id="historyInfo"></div>
+      </div>
+
+      <div id="rpanel-eq" class="rpanel hidden">
+        <div class="eq-presets">
+          <button class="btn small" data-preset="flat">Flat</button>
+          <button class="btn small" data-preset="rock">Rock</button>
+          <button class="btn small" data-preset="pop">Pop</button>
+          <button class="btn small" data-preset="jazz">Jazz</button>
+          <button class="btn small" data-preset="classical">Classical</button>
+          <button class="btn small" data-preset="bass">Bass</button>
+          <button class="btn small" data-preset="treble">Treble</button>
+        </div>
+        <div id="eqBands" class="eq-bands"></div>
+        <label><input type="checkbox" id="eqEnabled" checked /> Эквалайзер вкл</label>
+      </div>
+
+      <div id="rpanel-fx" class="rpanel hidden">
+        <label>Bass boost <input id="bass" type="range" min="0" max="20" value="0" /></label>
+        <label>Reverb <input id="reverb" type="range" min="0" max="1" step="0.01" value="0" /></label>
+        <label>Surround <input id="surround" type="range" min="0" max="1" step="0.01" value="0" /></label>
+        <label>Компрессор <input type="checkbox" id="comp" /></label>
+        <label>Нормализация (ReplayGain) <input type="checkbox" id="rgToggle" /></label>
+        <button class="btn small" id="captureBtn">Запись вывода</button>
+      </div>
+
+      <div id="rpanel-subs" class="rpanel hidden">
+        <button class="btn small" id="loadSub">Загрузить субтитры</button>
+        <label>Смещение (сек) <input id="subOffset" type="range" min="-10" max="10" step="0.1" value="0" /><span id="subOffsetVal">0.0</span></label>
+        <label><input type="checkbox" id="subsOn" checked /> Показывать</label>
+        <button class="btn small" id="searchSubs">Без интернета — только файл</button>
+        <div id="subList" class="status"></div>
+      </div>
+
+      <div id="rpanel-video" class="rpanel hidden">
+        <label>Яркость <input id="vBright" type="range" min="0.5" max="2" step="0.01" value="1" /></label>
+        <label>Контраст <input id="vContrast" type="range" min="0.5" max="2" step="0.01" value="1" /></label>
+        <label>Насыщенность <input id="vSat" type="range" min="0" max="2" step="0.01" value="1" /></label>
+        <label>Гамма <input id="vGamma" type="range" min="0.5" max="2" step="0.01" value="1" /></label>
+        <button class="btn small" id="resetVideo">Сброс</button>
+        <hr/>
+        <button class="btn small" id="pipToggle">Картинка в картинке</button>
+        <button class="btn small" id="recordVideo">Запись видео</button>
+        <div class="status" id="videoStats"></div>
+      </div>
+
+      <div id="rpanel-settings" class="rpanel hidden">
+        <label><input type="checkbox" id="minimizeToTray" /> Сворачивать в трей</label>
+        <label><input type="checkbox" id="autostart" /> Автозапуск</label>
+        <label><input type="checkbox" id="resumePos" /> Запоминать позицию</label>
+        <label>Язык
+          <select id="lang">
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="pt">Português</option>
+            <option value="ar">العربية</option>
+            <option value="it">Italiano</option>
+            <option value="tr">Türkçe</option>
+          </select>
+        </label>
+        <label>Тема
+          <select id="themePreset">
+            <option value="dark">Тёмная</option>
+            <option value="midnight">Полночь</option>
+            <option value="light">Светлая</option>
+          </select>
+        </label>
+        <label>Акцент
+          <select id="accentPreset">
+            <option value="indigo">Индиго</option>
+            <option value="blue">Синий</option>
+            <option value="emerald">Изумрудный</option>
+            <option value="rose">Розовый</option>
+            <option value="amber">Янтарный</option>
+          </select>
+        </label>
+        <label>Горячие клавиши (JSON)
+          <textarea id="hotkeys" rows="6" placeholder='{"space":"playpause"}'></textarea>
+        </label>
+        <button class="btn small" id="saveSettings">Сохранить</button>
+        <button class="btn small" id="exportLib">Экспорт библиотеки</button>
+        <button class="btn small" id="importLib">Импорт библиотеки</button>
+        <hr/>
+        <div class="status">Плагины: положите .js в папку plugins (userData/plugins)</div>
+        <button class="btn small" id="loadPlugins">Загрузить плагины</button>
+        <div class="status" id="settingsStatus"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="footer">
+    <span id="statusLine" class="status"></span>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

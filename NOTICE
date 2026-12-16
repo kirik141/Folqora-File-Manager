@@ -1,0 +1,158 @@
+Third-Party Notices for Folqora-File-Manager
+=============================================
+
+This product includes software developed by third parties. The following
+is a list of those third-party components and their respective licenses.
+
+Electron
+  License: MIT
+  Website: https://www.electronjs.org/
+
+React
+  License: MIT
+  Website: https://react.dev/
+
+Vite
+  License: MIT
+  Website: https://vitejs.dev/
+
+Tailwind CSS
+  License: MIT
+  Website: https://tailwindcss.com/
+
+TypeScript
+  License: Apache-2.0
+  Website: https://www.typescriptlang.org/
+
+adm-zip
+  License: MIT
+  Website: https://github.com/cthackers/adm-zip
+
+archiver
+  License: MIT
+  Website: https://github.com/archiverjs/node-archiver
+
+mammoth
+  License: BSD-2-Clause
+  Website: https://github.com/mwilliamson/mammoth.js
+
+pdf-parse
+  License: Apache-2.0
+  Website: https://github.com/niclas3640/pdf-parse
+
+pdfjs-dist
+  License: Apache-2.0
+  Website: https://github.com/niclas3640/pdf-parse (transitive dependency)
+
+xlsx (SheetJS)
+  License: Apache-2.0
+  Website: https://github.com/SheetJS/sheetjs
+  Note: Version 0.18.5 is the last Apache-2.0 licensed release.
+        Later versions use a proprietary commercial license.
+
+tesseract.js
+  License: Apache-2.0
+  Website: https://github.com/naptha/tesseract.js
+
+tesseract.js-core
+  License: Apache-2.0
+  Website: https://github.com/niclas3640/niclas3640-niclas3640-niclas3640-niclas3640
+
+7zip-bin
+  License: LGPL-2.1 (LZMA SDK) + unRAR restriction
+  Website: https://github.com/nicedoc/7zip-bin
+  Note: 7-Zip is distributed under LGPL 2.1 + unRAR restriction.
+        This product includes the 7za.exe binary.
+        In accordance with LGPL 2.1 Section 6, we offer to provide
+        the complete corresponding source code of the LZMA SDK upon request.
+        Contact: kir10qq@gmail.com
+
+jszip
+  License: MIT (dual-licensed MIT OR GPL-3.0-or-later; MIT elected)
+  Website: https://github.com/niclas3640/niclas3640-niclas3640-niclas3640-niclas3640
+
+vitest
+  License: MIT
+  Website: https://vitest.dev/
+
+electron-builder
+  License: MIT
+  Website: https://www.electron.build/
+
+LZMA SDK License (for 7-Zip components)
+========================================
+LZMA SDK is licensed under the GNU Lesser General Public License version 2.1
+(LGPL-2.1) with an additional unRAR restriction.
+
+The LGPL-2.1 license text is available at:
+https://www.gnu.org/licenses/lgpl-2.1.html
+
+In accordance with LGPL-2.1 Section 6, if you modify this program or
+link it with the LZMA SDK, you may distribute the combined work under
+the terms of LGPL-2.1, provided you meet the following conditions:
+
+1. Give prominent notice that the LZMA SDK is used.
+2. Provide the complete corresponding source code of the LZMA SDK.
+3. Allow the user to replace the LGPL component with a modified version.
+
+To request the source code of the LZMA SDK, contact:
+kir10qq@gmail.com
+
+The unRAR restriction prohibits distribution of code that creates
+RAR archives. This product does not create RAR archives.
+
+Recommended AI Models (with free/open-source licenses)
+=====================================================
+
+This product integrates with local AI models via Ollama and LM Studio.
+The following models are recommended for use with this application:
+
+Qwen 2.5 Series (Apache 2.0 License)
+  - qwen2.5:0.5b - Small, fast, ideal for basic tasks (~400 MB)
+  - qwen2.5:1.5b - Good balance of speed and quality
+  - qwen2.5:3b - Recommended for best results (~2 GB)
+  - qwen2.5:7b - High quality, requires more RAM
+  - qwen2.5:14b - Very high quality
+  - qwen2.5:32b - Maximum quality, requires GPU
+  - qwen2.5:72b - Largest Qwen model
+  License: Apache License 2.0
+  Website: https://github.com/QwenLM/Qwen2.5
+
+Llama 3.2 Series (Llama 3.2 Community License)
+  - llama3.2:1b - Meta lightweight model
+  - llama3.2:3b - Meta balanced model
+  License: Llama 3.2 Community License Agreement
+  Website: https://llama.meta.com/
+
+Phi-3 (MIT License)
+  - phi3:mini - Microsoft compact model (3.8B parameters)
+  License: MIT License
+  Website: https://github.com/microsoft/Phi-3CookBook
+
+Gemma 2 (Gemma Terms of Use)
+  - gemma2:2b - Google lightweight model
+  License: Gemma Terms of Use
+  Website: https://ai.google.dev/gemma
+
+Mistral (Apache 2.0 License)
+  - mistral:7b - Mistral AI model
+  License: Apache License 2.0
+  Website: https://github.com/mistralai/mistral-src
+
+DeepSeek (MIT License)
+  - deepseek-r1:1.5b - DeepSeek reasoning model
+  License: MIT License
+  Website: https://github.com/deepseek-ai/DeepSeek-R1
+
+Installation Instructions:
+  1. Install Ollama from https://ollama.com
+  2. Open terminal and run: ollama pull <model-name>
+  3. Example: ollama pull qwen2.5:3b
+
+For LM Studio:
+  1. Download from https://lmstudio.ai
+  2. Browse and download models from the built-in library
+  3. Start the local server
+
+All recommended models are free and open-source under their respective licenses.
+Users are responsible for complying with the license terms of any models they use.

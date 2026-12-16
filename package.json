@@ -1,0 +1,115 @@
+{
+  "name": "folqora-file-manager",
+  "version": "1.0.0",
+  "description": "Folqora File Manager is a desktop file manager for Windows built with Electron, React and TypeScript. It offers semantic search, OCR, an AI assistant via Ollama or LM Studio, smart renaming, archive support, duplicate detection and undo history. MIT license.",
+  "author": "Folqora-File-Manager Team",
+  "license": "MIT",
+  "keywords": [
+    "file-manager",
+    "electron",
+    "react",
+    "typescript",
+    "semantic-search",
+    "ocr",
+    "ai-assistant",
+    "ollama"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist-electron/main/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.node.json && vite build && tsc -p tsconfig.electron.json",
+    "electron:dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && tsc -p tsconfig.electron.json && electron .\"",
+    "icons": "electron build/make-icons.js",
+    "electron:build": "npm run build && electron-builder",
+    "electron:build:store": "npm run build && electron-builder --win appx",
+    "store:icons": "node build/generate-store-assets.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui"
+  },
+  "dependencies": {
+    "7zip-bin": "~5.2.0",
+    "adm-zip": "^0.5.17",
+    "archiver": "^7.0.1",
+    "archiver-utils": "^5.0.2",
+    "mammoth": "^1.12.0",
+    "pdf-parse": "^2.4.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "tesseract.js": "^7.0.0",
+    "xlsx": "~0.18.5"
+  },
+  "devDependencies": {
+    "@types/archiver": "^6.0.3",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/ui": "^4.1.9",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "jsdom": "^29.1.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vitest": "^4.1.9",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.folqora.filemanager",
+    "productName": "Folqora-File-Manager",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "appx": {
+      "identityName": "FolqoraFileManager",
+      "publisher": "CN=FolqoraFileManager",
+      "publisherDisplayName": "Folqora-File-Manager",
+      "displayName": "Folqora-File-Manager",
+      "backgroundColor": "#1a1d23",
+      "languages": [
+        "en-US",
+        "ru-RU",
+        "de-DE",
+        "zh-CN",
+        "ar-SA",
+        "es-ES",
+        "ja-JP",
+        "fr-FR",
+        "pt-BR",
+        "it-IT",
+        "ko-KR",
+        "pl-PL",
+        "tr-TR",
+        "nl-NL",
+        "sv-SE",
+        "uk-UA"
+      ],
+      "setBuildNumber": true
+    },
+    "forceCodeSigning": false
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Folqora-File-Manager Mobile",
+  "short_name": "SFM Mobile",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#1a1d23",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
